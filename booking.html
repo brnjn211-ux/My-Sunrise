@@ -3,34 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Check your dates at My Sunrise, a private waterfront rental on Gasparee Island, Trinidad. Choose your trip, dates and group, then send them on WhatsApp.">
     <title>Check your dates | My Sunrise</title>
-    <meta name="theme-color" content="#FAF5EC">
-
+    <meta name="description" content="Choose your trip, dates and group, then send them to My Sunrise on WhatsApp.">
+    <link rel="canonical" href="https://mysunriseddi.com/booking">
+    <meta name="theme-color" content="#0E2230">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Check your dates | My Sunrise">
+    <meta property="og:description" content="Choose your trip, dates and group, then send them to My Sunrise on WhatsApp.">
+    <meta property="og:url" content="https://mysunriseddi.com/booking">
+    <meta property="og:image" content="https://mysunriseddi.com/assets/web/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="assets/web/icon-192.png">
     <link rel="apple-touch-icon" href="assets/web/icon-192.png">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+    <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/booking.css">
 </head>
-<body>
-    <a class="skip" href="#main">Skip to booking</a>
-
-    <header class="site-header">
-        <nav aria-label="Main">
-            <a href="./">Home</a>
-            <a href="about">Property</a>
-        </nav>
+<body class="book">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
         <a href="./" class="logo"><img src="assets/web/logo-480.webp" width="480" height="317" alt="My Sunrise home"></a>
+        <nav aria-label="Main">
+            <a href="about">The house</a>
+            <a href="./#prices">Prices</a>
+            <a href="booking" aria-current="page">Book</a>
+        </nav>
     </header>
-
     <main id="main">
+<div class="wrap">
         <div class="intro">
             <h1>Check your dates</h1>
-            <p>Tell us your trip, dates and group. We'll answer on WhatsApp.</p>
+            <p>Three quick choices, then we'll answer on WhatsApp.</p>
         </div>
 
         <form id="booking-form" class="layout" novalidate>
@@ -62,6 +70,7 @@
                                 <span class="trip-name">Single night</span>
                                 <span class="trip-price">TTD 2,000</span>
                                 <span class="trip-info">Check-out 5:30 pm the next day</span>
+                                <span class="trip-info">Up to 6 people</span>
                             </span>
                         </label>
                         <label class="trip">
@@ -74,7 +83,7 @@
                             </span>
                         </label>
                     </div>
-                    <p class="hint">Rental only. Boat and parking not included.</p>
+                    <p class="hint">For up to 6 people. Rental only. Boat and parking not included.</p>
                     <p class="error" id="trip-error" role="alert"></p>
                 </fieldset>
 
@@ -136,7 +145,7 @@
                     <div id="sum-rental-row"><dt>Rental</dt><dd id="sum-rental"></dd></div>
                     <div id="sum-extra-row" hidden><dt>Extra guests</dt><dd>TTD 100 per person per day</dd></div>
                 </dl>
-                <p class="separate"><strong>Paid separately:</strong> boat TTD 100 per person round trip; parking TTD 50 per vehicle with driver, TTD 30 per passenger.</p>
+                <p class="separate"><strong>Paid separately:</strong> boat TTD 100 per person round trip, under 10s free; parking TTD 50 per vehicle with driver, TTD 30 per passenger.</p>
                 <a id="whatsapp-btn" class="button" href="https://wa.me/18682962467?text=Hi!%20I'd%20like%20to%20check%20My%20Sunrise.">Check these dates on WhatsApp</a>
                 <p class="after-button">No payment now. We'll confirm your dates first.</p>
                 <p class="call">No WhatsApp? Call Brandon on <a href="tel:+18682962467">(868)&nbsp;296-2467</a> or Allison on <a href="tel:+18683623175">(868)&nbsp;362-3175</a>.</p>
@@ -150,19 +159,18 @@
                 <li>We hold them for up to 24 hours while you send the deposit by bank transfer.</li>
                 <li>Once it arrives you're booked, and you pay the balance before arrival.</li>
             </ol>
-            <p><strong>The deposit is non-refundable.</strong> It is 50% of the rental for multi-day stays, or TTD 1,000 for a single day.</p>
+            <p><strong>The deposit is non-refundable.</strong> It is 50% of the rental for multi-day stays, or TTD 1,000 for a single day. <a href="terms">Read the booking terms</a>.</p>
         </section>
+</div>
     </main>
-
-    <footer class="site-footer">
-        <p>&copy; 2026 My Sunrise. Gasparee Island, Trinidad.</p>
-        <p class="social">
-            <a href="https://www.instagram.com/mysunriseddi/">Instagram</a>
-            <a href="https://www.facebook.com/ddimysunriseA3">Facebook</a>
-            <a href="https://www.tiktok.com/@mysunriseddi">TikTok</a>
-        </p>
+    <footer class="foot">
+        <div class="wrap">
+            <p>Brandon <a href="tel:+18682962467">(868)&nbsp;296-2467</a><br>Allison <a href="tel:+18683623175">(868)&nbsp;362-3175</a></p>
+            <p><a href="https://www.instagram.com/mysunriseddi/">Instagram</a> <a href="https://www.facebook.com/ddimysunriseA3">Facebook</a> <a href="https://www.tiktok.com/@mysunriseddi">TikTok</a></p>
+            <p><a href="terms">Booking terms</a> <a href="privacy">Privacy</a></p>
+            <p>&copy; 2026 My Sunrise<br>Bombshell Bay, Gasparee Island, Trinidad</p>
+        </div>
     </footer>
-
     <script src="js/visit.js"></script>
     <script src="js/booking.js"></script>
 </body>

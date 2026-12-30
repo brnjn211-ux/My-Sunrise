@@ -3,361 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="My Sunrise - Property Details, Amenities, and Rates.">
-    <title>Our Property</title>
-    
+    <title>The house | My Sunrise, Gasparee Island</title>
+    <meta name="description" content="Two bedrooms, two bathrooms, AC, Starlink, a big deck, a rock pool and direct sea access on Gasparee Island, Trinidad.">
+    <link rel="canonical" href="https://mysunriseddi.com/about">
+    <meta name="theme-color" content="#0E2230">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The house | My Sunrise, Gasparee Island">
+    <meta property="og:description" content="Two bedrooms, two bathrooms, AC, Starlink, a big deck, a rock pool and direct sea access on Gasparee Island, Trinidad.">
+    <meta property="og:url" content="https://mysunriseddi.com/about">
+    <meta property="og:image" content="https://mysunriseddi.com/assets/web/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="assets/web/icon-192.png">
     <link rel="apple-touch-icon" href="assets/web/icon-192.png">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
-
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              alabaster: '#F9F8F6', 
-              white: '#FFFFFF',
-              charcoal: '#111111', 
-              gold: '#C29B57',
-              cream: '#F5F0E6',
-            },
-            fontFamily: {
-              display: ['"Cormorant"', 'serif'],
-              body: ['"Outfit"', 'sans-serif'],
-            }
-          }
-        }
-      }
-    </script>
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+    <link rel="stylesheet" href="css/site.css">
 </head>
-<body class="bg-alabaster text-charcoal antialiased">
-
-       <nav class="fixed top-0 left-0 w-full z-50 bg-cream/95 backdrop-blur-xl border-b border-charcoal/10 shadow-sm" id="navbar" style="transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;">
-        <div class="flex justify-between items-center pl-4 pr-4 md:pl-8 md:pr-10 py-3">
-
-            <!-- Left: Nav Links -->
-            <div class="flex flex-col md:flex-row items-start md:items-center gap-1 md:gap-8 font-body text-[10px] md:text-sm tracking-widest uppercase w-1/3 justify-start">
-                <div class="magnetic"><a href="index.html" class="nav-link text-charcoal hover:text-gold transition-colors hover-lift">Home</a></div>
-                <div class="magnetic"><a href="about.html" class="nav-link text-charcoal hover:text-gold transition-colors hover-lift">Property</a></div>
-            </div>
-
-            <!-- Center: Logo -->
-            <div class="flex justify-center items-center w-1/3">
-                <a href="index.html" class="flex items-center shrink-0">
-                    <img src="assets/web/logo-480.webp" width="480" height="317" alt="My Sunrise" id="nav-logo" class="h-16 md:h-24 w-auto object-contain transition-transform duration-500" />
-                </a>
-            </div>
-
-            <!-- Right: Socials (stacked on mobile) + Book button -->
-            <div class="flex items-center justify-end gap-2 md:gap-6 w-1/3">
-                <!-- Socials: stacked vertically on mobile, row on md+ -->
-                <div class="flex flex-col md:flex-row items-end md:items-center gap-1.5 md:gap-4 border-r border-charcoal/20 pr-2 md:pr-6">
-                    <a href="https://www.instagram.com/mysunriseddi/" target="_blank" aria-label="Instagram" class="text-charcoal hover:text-gold transition-colors">
-                        <svg class="w-3.5 h-3.5 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" /></svg>
-                    </a>
-                    <a href="https://www.facebook.com/ddimysunriseA3" target="_blank" aria-label="Facebook" class="text-charcoal hover:text-gold transition-colors">
-                        <svg class="w-3.5 h-3.5 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
-                    </a>
-                    <a href="https://www.tiktok.com/@mysunriseddi" target="_blank" aria-label="TikTok" class="text-charcoal hover:text-gold transition-colors">
-                        <svg class="w-3.5 h-3.5 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-                    </a>
-                </div>
-                <!-- Book CTA -->
-                <div class="shrink-0 magnetic">
-                    <a href="booking" class="btn-premium border-charcoal bg-transparent text-charcoal hover:bg-charcoal hover:text-white text-[9px] md:text-sm tracking-widest uppercase font-medium py-2 px-3 md:py-3 md:px-8 shadow-sm">
-                        <span class="relative z-10">Book</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <section class="min-h-[50vh] md:min-h-[70vh] w-full relative flex items-center pt-48 pb-20 md:pb-24 px-6 md:px-16 overflow-hidden" id="hero">
-        <div class="absolute inset-0 z-0 img-wrap bg-charcoal">
-            <img src="assets/web/about-1600.webp" srcset="assets/web/about-480.webp 480w, assets/web/about-800.webp 800w, assets/web/about-1200.webp 1200w, assets/web/about-1600.webp 1600w" sizes="100vw" width="1600" height="900" fetchpriority="high" class="absolute -top-[10%] left-0 w-full h-[120%] object-cover object-[center_60%] parallax-bg opacity-90" alt="The Property" />
-            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/60 to-charcoal/20"></div>
-        </div>
-        
-        <div class="relative z-10 w-full text-white flex flex-col justify-end h-full mt-auto max-w-[120rem] mx-auto pb-4 md:pb-10">
-            <div class="flex items-center gap-4 mb-6 line-mask">
-                <span class="font-body tracking-widest text-gold text-sm uppercase flex items-center gap-3 font-semibold drop-shadow-md">
-                    <span class="w-10 h-[2px] bg-gold block shadow-[0_2px_4px_rgba(0,0,0,0.8)]"></span> The Unit
-                </span>
-            </div>
-            
-            <h1 class="font-display text-5xl md:text-8xl lg:text-9xl font-medium leading-[0.85] text-white tracking-tight drop-shadow-2xl">
-                <span class="line-mask"><span class="block">Details &</span></span>
-                <span class="line-mask"><span class="block italic text-gold mt-1 md:mt-2 drop-shadow-[0_5px_5px_rgba(17,17,17,0.9)]">Amenities.</span></span>
-            </h1>
-        </div>
-    </section>
-
-    <section class="py-24 px-6 md:px-16 w-full relative z-20 bg-alabaster" id="overview">
-        <div class="max-w-[120rem] mx-auto">
-            
-            <div class="mb-16 max-w-3xl">
-                <h2 class="font-display text-4xl md:text-6xl leading-tight text-charcoal mb-6 section-title opacity-0 translate-y-8">
-                    A unique balance of comfort, <span class="italic text-gold">privacy, and relaxation.</span>
-                </h2>
-                <p class="font-body text-lg text-charcoal/70 font-light leading-relaxed">
-                    Designed to host private stays, team getaways, and corporate retreats. Accommodating up to 12 overnight guests.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 artifact-card opacity-0 relative">
-                
-                <!-- Premium Ambient Glow -->
-                <div class="absolute top-1/4 left-1/4 w-[40rem] h-[40rem] bg-gold/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
-
-                <div class="bg-white/90 backdrop-blur-3xl p-8 rounded-[2rem] border border-charcoal/5 shadow-sm hover:-translate-y-2 transition-transform duration-500 relative z-10">
-                    <i data-lucide="bed-double" class="w-8 h-8 text-gold mb-6"></i>
-                    <h3 class="font-display text-3xl text-charcoal mb-4">The Quarters</h3>
-                    <ul class="font-body text-sm text-charcoal/70 font-light space-y-3">
-                        <li>2 Bedrooms (Queen + Full beds)</li>
-                        <li>2 Full private baths</li>
-                        <li>Air-conditioning throughout</li>
-                        <li>3 sofa beds + lounge mattress</li>
-                    </ul>
-                </div>
-
-                <div class="bg-white/90 backdrop-blur-3xl p-8 rounded-[2rem] border border-charcoal/5 shadow-sm hover:-translate-y-2 transition-transform duration-500 delay-75 relative z-10">
-                    <i data-lucide="utensils-crossed" class="w-8 h-8 text-gold mb-6"></i>
-                    <h3 class="font-display text-3xl text-charcoal mb-4">The Kitchen</h3>
-                    <ul class="font-body text-sm text-charcoal/70 font-light space-y-3">
-                        <li>Stove, oven, & microwave</li>
-                        <li>Mini fridge & chest freezer</li>
-                        <li>Kettle, pots, and wares</li>
-                        <li>Indoor & outdoor dining spaces</li>
-                    </ul>
-                </div>
-
-                <div class="bg-white/90 backdrop-blur-3xl p-8 rounded-[2rem] border border-charcoal/5 shadow-sm hover:-translate-y-2 transition-transform duration-500 delay-150 relative z-10">
-                    <i data-lucide="waves" class="w-8 h-8 text-gold mb-6"></i>
-                    <h3 class="font-display text-3xl text-charcoal mb-4">Bombshell Bay</h3>
-                    <ul class="font-body text-sm text-charcoal/70 font-light space-y-3">
-                        <li>Natural rock lounge pool</li>
-                        <li>Circulating ocean water</li>
-                        <li>Direct swimming & snorkeling access</li>
-                        <li>Large deck with BBQ pit</li>
-                    </ul>
-                </div>
-
-                <div class="bg-white/90 backdrop-blur-3xl p-8 rounded-[2rem] border border-charcoal/5 shadow-sm hover:-translate-y-2 transition-transform duration-500 delay-200 relative z-10">
-                    <i data-lucide="wifi" class="w-8 h-8 text-gold mb-6"></i>
-                    <h3 class="font-display text-3xl text-charcoal mb-4">Entertainment</h3>
-                    <ul class="font-body text-sm text-charcoal/70 font-light space-y-3">
-                        <li>High-speed WiFi</li>
-                        <li>Flat screen TV</li>
-                        <li>Netflix & YouTube included</li>
-                        <li>Cracker pot setup on deck</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="mt-6 bg-cream/50 p-8 rounded-[2rem] border border-gold/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 artifact-card opacity-0 hover:-translate-y-2 transition-transform duration-500">
-                <div class="flex items-start gap-4">
-                    <i data-lucide="shield-check" class="w-6 h-6 text-gold shrink-0 mt-1"></i>
-                    <div>
-                        <h4 class="font-display text-2xl text-charcoal">On-Site Support & Privacy</h4>
-                        <p class="font-body text-sm text-charcoal/70 font-light max-w-2xl mt-2">
-                            The host, Allison, resides in a separate apartment on the property to ensure smooth check-in and provide assistance if needed. Guests enjoy full privacy and exclusive use of all listed amenities.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="py-20 px-6 md:px-16 w-full bg-white border-y border-charcoal/5">
-        <div class="max-w-[120rem] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-            
-            <div class="artifact-card opacity-0">
-                <span class="font-body tracking-widest text-gold text-xs uppercase font-semibold mb-4 block">Travel & Access</span>
-                <h2 class="font-display text-4xl md:text-5xl text-charcoal mb-8">Getting Here.</h2>
-                
-                <div class="space-y-8">
-                    <div class="flex gap-4">
-                        <div class="w-12 h-12 rounded-full bg-alabaster border border-charcoal/5 flex items-center justify-center shrink-0 hover:bg-gold hover:border-gold transition-colors group">
-                            <i data-lucide="car" class="w-5 h-5 text-charcoal group-hover:text-white transition-colors"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-display text-2xl text-charcoal">IPOA Marina Parking</h4>
-                            <p class="font-body text-sm text-charcoal/70 font-light mt-2">Park securely at IPOA Marina before departure.</p>
-                            <p class="font-body text-sm font-medium text-charcoal mt-2">TTD 50 per vehicle <span class="text-charcoal/50 font-light">(includes driver)</span></p>
-                            <p class="font-body text-sm font-medium text-charcoal">TTD 30 per passenger</p>
-                        </div>
-                    </div>
-                    
-                    <div class="flex gap-4">
-                        <div class="w-12 h-12 rounded-full bg-alabaster border border-charcoal/5 flex items-center justify-center shrink-0 hover:bg-gold hover:border-gold transition-colors group">
-                            <i data-lucide="ship" class="w-5 h-5 text-charcoal group-hover:text-white transition-colors"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-display text-2xl text-charcoal">Water Taxi Service</h4>
-                            <p class="font-body text-sm text-charcoal/70 font-light mt-2">Enjoy a scenic 10-minute ride to your private retreat.</p>
-                            <p class="font-body text-sm font-medium text-charcoal mt-2">TTD 100 per person <span class="text-charcoal/50 font-light">(round trip)</span></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-charcoal text-white rounded-[2rem] p-8 md:p-12 shadow-2xl border border-gold/10 artifact-card opacity-0">
-                <span class="font-body tracking-widest text-gold text-xs uppercase font-semibold mb-4 block">Important Information</span>
-                <h2 class="font-display text-3xl mb-6">House Guidelines</h2>
-                
-                <ul class="font-body text-sm text-white/70 font-light space-y-4">
-                    <li class="flex items-start gap-3"><i data-lucide="clock" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> Check-in at 8:00 AM. Ask us on WhatsApp about check-out times.</li>
-                    <li class="flex items-start gap-3"><i data-lucide="cigarette-off" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> No smoking indoors.</li>
-                    <li class="flex items-start gap-3"><i data-lucide="droplets" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> Conserve water (Water is made on-site, not WASA supplied).</li>
-                    <li class="flex items-start gap-3"><i data-lucide="shopping-bag" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> Walk with bottled water, towels, toiletries, blankets, and garbage bags.</li>
-                    <li class="flex items-start gap-3"><i data-lucide="trash-2" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> Guests are responsible for cleaning wares, returning furniture, and garbage disposal.</li>
-                    <li class="flex items-start gap-3"><i data-lucide="moon" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> Quiet hours after 9 PM. Please respect neighbors (No foul language).</li>
-                </ul>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="py-24 px-6 md:px-16 w-full bg-alabaster" id="pricing">
-        <div class="max-w-[120rem] mx-auto">
-            
-            <div class="text-center mb-16">
-                <h2 class="font-display text-5xl md:text-6xl text-charcoal">Private Allocations</h2>
-                <p class="font-body text-sm text-charcoal/50 mt-4 uppercase tracking-widest">Rental only. Boat and parking not included.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch artifact-card opacity-0 relative">
-                
-                <!-- Premium Ambient Glow -->
-                <div class="absolute top-1/4 left-1/4 w-[40rem] h-[40rem] bg-gold/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
-
-                <div class="bg-charcoal border-gold/20 shadow-2xl rounded-[2.5rem] p-8 border text-center flex flex-col hover:-translate-y-2 transition-transform duration-500 relative z-10">
-                    <h3 class="font-display text-3xl text-white mb-2">Weekend Stay</h3>
-                    <p class="font-body font-light text-white/70 mb-8">Friday to Sunday</p>
-                    <div class="font-display text-5xl text-white mb-8 whitespace-nowrap"><span class="text-lg text-white/70 font-light font-body">TTD</span> 3,000<span class="block mt-2 text-base text-white/70 font-light font-body tracking-normal">for the weekend</span></div>
-                    
-                    <ul class="text-left font-body text-sm text-white/80 font-light space-y-4 mb-12 flex-grow">
-                        <li class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></div> Up to 6 people</li>
-                        <li class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></div> Extra guests: TTD 100 per person per day</li>
-                        <li class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></div> 12 people maximum overnight</li>
-                    </ul>
-
-                    <div class="magnetic w-full">
-                        <a href="booking?trip=weekend" class="w-full btn-premium border-gold bg-gold text-white hover:text-charcoal hover:bg-transparent hover:border-white text-xs tracking-widest uppercase font-medium">
-                            <span class="relative z-10">Reserve<span class="sr-only"> Weekend Stay</span></span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="bg-white/90 backdrop-blur-3xl border-charcoal/5 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] hover:border-gold/20 rounded-[2.5rem] p-8 border text-center flex flex-col hover:-translate-y-2 transition-transform duration-500 relative z-10">
-                    <h3 class="font-display text-3xl text-charcoal mb-2">Weekday Stay</h3>
-                    <p class="font-body font-light text-charcoal/70 mb-8">Monday to Thursday</p>
-                    <div class="font-display text-5xl text-charcoal mb-8 whitespace-nowrap"><span class="text-lg text-charcoal/70 font-light font-body">TTD</span> 3,000<span class="block mt-2 text-base text-charcoal/70 font-light font-body tracking-normal">for 3 nights</span></div>
-                    
-                    <ul class="text-left font-body text-sm text-charcoal/80 font-light space-y-4 mb-12 flex-grow">
-                        <li class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></div> Up to 6 people</li>
-                        <li class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></div> Extra guests: TTD 100 per person per day</li>
-                        <li class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></div> 12 people maximum overnight</li>
-                    </ul>
-
-                    <div class="magnetic w-full">
-                        <a href="booking?trip=weekday" class="w-full btn-premium border-charcoal text-charcoal text-xs tracking-widest uppercase font-medium">
-                            <span class="relative z-10">Reserve<span class="sr-only"> Weekday Stay</span></span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="bg-white/90 backdrop-blur-3xl border-charcoal/5 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] hover:border-gold/20 rounded-[2.5rem] p-8 border text-center flex flex-col hover:-translate-y-2 transition-transform duration-500 relative z-10">
-                    <h3 class="font-display text-3xl text-charcoal mb-2">Single Night</h3>
-                    <p class="font-body font-light text-charcoal/70 mb-8">Ask us on WhatsApp which nights are open</p>
-                    <div class="font-display text-5xl text-charcoal mb-8 whitespace-nowrap"><span class="text-lg text-charcoal/70 font-light font-body">TTD</span> 2,000<span class="block mt-2 text-base text-charcoal/70 font-light font-body tracking-normal">for one night</span></div>
-                    
-                    <ul class="text-left font-body text-sm text-charcoal/80 font-light space-y-4 mb-12 flex-grow">
-                        <li class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></div> Check-out at 5:30 PM the next day</li>
-                        <li class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></div> 12 people maximum overnight</li>
-                    </ul>
-
-                    <div class="magnetic w-full">
-                        <a href="booking?trip=night" class="w-full btn-premium border-charcoal text-charcoal text-xs tracking-widest uppercase font-medium">
-                            <span class="relative z-10">Reserve<span class="sr-only"> Single Night</span></span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="bg-white/90 backdrop-blur-3xl border-charcoal/5 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] hover:border-gold/20 rounded-[2.5rem] p-8 border text-center flex flex-col hover:-translate-y-2 transition-transform duration-500 relative z-10">
-                    <h3 class="font-display text-3xl text-charcoal mb-2">Day Pass</h3>
-                    <p class="font-body font-light text-charcoal/70 mb-8">Monday to Thursday</p>
-                    <div class="font-display text-5xl text-charcoal mb-8 whitespace-nowrap"><span class="text-lg text-charcoal/70 font-light font-body">TTD</span> 1,000<span class="block mt-2 text-base text-charcoal/70 font-light font-body tracking-normal">for the day</span></div>
-                    
-                    <ul class="text-left font-body text-sm text-charcoal/80 font-light space-y-4 mb-12 flex-grow">
-                        <li class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></div> Up to 6 people</li>
-                        <li class="flex items-center gap-3"><div class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></div> Extra guests: TTD 100 per person per day</li>
-                    </ul>
-
-                    <div class="magnetic w-full">
-                        <a href="booking?trip=daypass" class="w-full btn-premium border-charcoal text-charcoal text-xs tracking-widest uppercase font-medium">
-                            <span class="relative z-10">Reserve<span class="sr-only"> Day Pass</span></span>
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="mt-16 max-w-3xl mx-auto text-center bg-white p-8 rounded-2xl border border-gold/20 artifact-card opacity-0 hover:-translate-y-2 transition-transform duration-500">
-                <i data-lucide="credit-card" class="w-6 h-6 text-gold mx-auto mb-4"></i>
-                <h4 class="font-display text-2xl text-charcoal mb-4">Reservation & Payment Policy</h4>
-                <p class="font-body text-sm text-charcoal/70 font-light leading-relaxed">
-                    To confirm your booking, a non-refundable reservation deposit is required via bank transfer: <strong>TTD 1,000</strong> for single-day bookings, or <strong>50%</strong> of the rental price for bookings longer than one day. The balance is due prior to arrival either via bank transfer or cash payment.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-    <footer class="bg-white text-charcoal pt-24 pb-12 px-6 md:px-16 border-t border-charcoal/5">
-        <div class="max-w-[120rem] mx-auto flex flex-col md:flex-row justify-between items-center gap-12 border-b border-charcoal/10 pb-16">
-            
-            <div class="w-full md:w-1/2 flex justify-start">
-                <img src="assets/web/logo-960.webp" width="960" height="634" loading="lazy" alt="My Sunrise" class="w-full max-w-[300px] md:max-w-[500px] object-contain">
-            </div>
-
-            <div class="w-full md:w-1/2 flex flex-col md:items-end text-left md:text-right gap-6">
-                <h4 class="font-display text-4xl md:text-5xl text-charcoal">Ready for your trip?</h4>
-                <p class="font-body text-lg text-charcoal/60 font-light max-w-md">
-                    Reach out to secure your dates and start planning your perfect getaway.
-                </p>
-                <div class="magnetic mt-4 inline-block">
-                    <a href="booking" class="btn-premium text-charcoal border-charcoal text-sm tracking-widest uppercase font-medium text-center">
-                        <span class="relative z-10">Book Your Stay</span>
-                    </a>
-                </div>
-            </div>
-            
-        </div>
-        
-        <div class="max-w-[120rem] mx-auto pt-8 flex flex-col md:flex-row justify-between items-center text-xs font-body text-charcoal/40 tracking-widest uppercase gap-6">
-            <p>&copy; 2026 My Sunrise. All rights reserved.</p>
-            <div class="flex gap-8">
-                <a href="#" class="hover:text-gold transition-colors hover-lift">Privacy Policy</a>
-                <a href="#" class="hover:text-gold transition-colors hover-lift">Terms of Service</a>
-            </div>
+<body class="house">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top over">
+        <a href="./" class="logo"><img src="assets/web/logo-480.webp" width="480" height="317" alt="My Sunrise home"></a>
+        <nav aria-label="Main">
+            <a href="about" aria-current="page">The house</a>
+            <a href="./#prices">Prices</a>
+            <a href="booking">Book</a>
+        </nav>
+    </header>
+    <main id="main">
+        <section class="cover">
+            <img src="assets/day/house-640.webp" srcset="assets/day/house-640.webp 640w, assets/day/house-1200.webp 1200w, assets/day/house-1800.webp 1800w" sizes="100vw" width="1800" height="1727" fetchpriority="high" alt="The house and wooden deck above the sea, with a shade sail">
+            <h1>The house</h1>
+        </section>
+        <section class="wrap lead">
+            <p>My Sunrise sits on the rocks in Bombshell Bay, on Gasparee Island. You get the house, the deck, the rock pool and your own way into the sea.</p>
+        </section>
+        <section class="room"><div class="pics"><img src="assets/day/living-640.webp" srcset="assets/day/living-640.webp 640w, assets/day/living-1080.webp 1080w" sizes="(min-width: 56rem) 50vw, 100vw" width="1080" height="1331" loading="lazy" decoding="async" alt="Open living area with wood floor, kitchen, table and TV"><img src="assets/day/bed-640.webp" srcset="assets/day/bed-640.webp 640w, assets/day/bed-1080.webp 1080w" sizes="(min-width: 56rem) 25vw, 50vw" width="1080" height="1440" loading="lazy" decoding="async" alt="Bed beside the bay windows"><img src="assets/day/bedroom-640.webp" srcset="assets/day/bedroom-640.webp 640w, assets/day/bedroom-1080.webp 1080w" sizes="(min-width: 56rem) 25vw, 50vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Bedroom with two beds and an AC unit"></div>
+            <div class="facts"><h2>Inside</h2><ul><li>Two bedrooms, with queen and full beds</li><li>Two full bathrooms with hot water</li><li>Three sofa beds and an extra mattress</li><li>AC in every room</li><li>Starlink WiFi</li><li>43-inch TV with Netflix and YouTube</li></ul><p>Up to 12 people can sleep over.</p></div>
+        </section>
+        <section class="room flip"><div class="pics two"><img src="assets/day/table-640.webp" srcset="assets/day/table-640.webp 640w, assets/day/table-1080.webp 1080w" sizes="(min-width: 56rem) 50vw, 100vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Long wooden table and benches under orange shade sails"><img src="assets/day/kitchen-640.webp" srcset="assets/day/kitchen-640.webp 640w, assets/day/kitchen-900.webp 900w" sizes="(min-width: 56rem) 25vw, 100vw" width="900" height="1086" loading="lazy" decoding="async" alt="Kitchen with gas stove, microwave and fridge"></div>
+            <div class="facts"><h2>Kitchen and deck</h2><ul><li>Gas stove and oven</li><li>Fridge and chest freezer</li><li>Microwave and kettle</li><li>Pots, pans, plates, cups and utensils</li><li>BBQ pit and cracker pot</li><li>Tables indoors and out</li></ul></div>
+        </section>
+        <section class="room"><div class="pics"><img src="assets/day/pool-640.webp" srcset="assets/day/pool-640.webp 640w, assets/day/pool-1080.webp 1080w" sizes="(min-width: 56rem) 50vw, 100vw" width="1080" height="1350" loading="lazy" decoding="async" alt="The rock pool, with the open sea behind it"><img src="assets/day/landing-640.webp" srcset="assets/day/landing-640.webp 640w, assets/day/landing-1200.webp 1200w" sizes="(min-width: 56rem) 25vw, 50vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Stone landing beside the sea"><img src="assets/day/loungers-640.webp" srcset="assets/day/loungers-640.webp 640w, assets/day/loungers-1080.webp 1080w" sizes="(min-width: 56rem) 25vw, 50vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Striped loungers on the deck above the sea"></div>
+            <div class="facts"><h2>The water</h2><ul><li>Rock pool filled by the sea</li><li>Straight into the bay to swim or snorkel</li><li>Hammocks, loungers and a wooden deck</li></ul><p>Want to go further out? Ask us about boat charters.</p></div>
+        </section>
+        <section class="dogs"><img src="assets/day/dog-640.webp" srcset="assets/day/dog-640.webp 640w, assets/day/dog-1080.webp 1080w" sizes="(min-width: 56rem) 50vw, 100vw" width="1080" height="1080" loading="lazy" decoding="async" alt="Golden retriever lying on a wall by the sea, looking pleased">
+            <div><h2>Who else is here</h2><p>Allison, your host, lives on the top floor. She checks you in and she's there if you need her. The rest is yours.</p><p>Blu, a gentle golden retriever, lives here too and likes company. If anyone in your group has allergies or isn't good with dogs, tell us before you book.</p></div>
+        </section>
+        <section class="rules"><div class="wrap">
+            <h2>Good to know</h2>
+            <dl>
+                <div><dt>Check-in</dt><dd>From 8 am</dd></div>
+                <div><dt>Check-out</dt><dd>5 pm, or 5:30 pm for a single night</dd></div>
+                <div><dt>Water</dt><dd>We make our own fresh water on site, so go easy on it.</dd></div>
+                <div><dt>Smoking</dt><dd>On the deck, not indoors.</dd></div>
+                <div><dt>Quiet hours</dt><dd>From 9 pm</dd></div>
+                <div><dt>Before you leave</dt><dd>Wash the wares, put furniture back and bag your garbage.</dd></div>
+                <div><dt>Bring</dt><dd>Drinking water, towels, toiletries, blankets and garbage bags</dd></div>
+            </dl>
+        </div></section>
+        <section class="wrap end"><h2>Pick a date</h2><a class="button" href="booking">Check your dates</a></section>
+    </main>
+    <footer class="foot">
+        <div class="wrap">
+            <p>Brandon <a href="tel:+18682962467">(868)&nbsp;296-2467</a><br>Allison <a href="tel:+18683623175">(868)&nbsp;362-3175</a></p>
+            <p><a href="https://www.instagram.com/mysunriseddi/">Instagram</a> <a href="https://www.facebook.com/ddimysunriseA3">Facebook</a> <a href="https://www.tiktok.com/@mysunriseddi">TikTok</a></p>
+            <p><a href="terms">Booking terms</a> <a href="privacy">Privacy</a></p>
+            <p>&copy; 2026 My Sunrise<br>Bombshell Bay, Gasparee Island, Trinidad</p>
         </div>
     </footer>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="js/visit.js"></script>
-    <script src="js/main.js"></script>
-    <script>lucide.createIcons();</script>
 </body>
 </html>

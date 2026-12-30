@@ -2,6 +2,7 @@
 (() => {
     const WHATSAPP = '18682962467';
     const OVERNIGHT_MAX = 12;
+    const DAY_MAX = 50;
     const INCLUDED = 6;
     const STORE = 'ms-booking';
 
@@ -9,7 +10,7 @@
     const TRIPS = {
         weekend: { name: 'Weekend stay', message: 'Weekend stay (Fri-Sun)', days: [5], nights: 2, price: 'TTD 3,000', rule: 'Weekend stays start on a Friday.' },
         weekday: { name: 'Weekday stay', message: 'Weekday stay (Mon-Thu)', days: [1], nights: 3, price: 'TTD 3,000', rule: 'Weekday stays start on a Monday.' },
-        night: { name: 'Single night', message: 'Single night', days: null, nights: 1, price: 'TTD 2,000', rule: "We'll confirm which nights are open." },
+        night: { name: 'Single night', message: 'Single night', days: null, nights: 1, price: 'TTD 2,000', rule: "Pick any night. We'll confirm it's open." },
         daypass: { name: 'Day pass', message: 'Day pass', days: [1, 2, 3, 4], nights: 0, price: 'TTD 1,000', rule: 'Day passes run Monday to Thursday.' }
     };
     const SOURCES = { ig: 'Instagram', fb: 'Facebook', tt: 'TikTok' };
@@ -84,7 +85,7 @@
 
     const people = () => state.adults + state.children;
     const isOvernight = () => Boolean(state.trip) && TRIPS[state.trip].nights > 0;
-    const groupMax = () => (isOvernight() ? OVERNIGHT_MAX : 99);
+    const groupMax = () => (state.trip && !isOvernight() ? DAY_MAX : OVERNIGHT_MAX);
     const groupText = () => {
         const adults = `${state.adults} ${state.adults === 1 ? 'adult' : 'adults'}`;
         return state.children ? `${adults}, ${state.children} ${state.children === 1 ? 'child' : 'children'}` : adults;
@@ -158,14 +159,13 @@
             const stop = down ? state[b.dataset.count] <= (b.dataset.count === 'adults' ? 1 : 0) : total >= groupMax();
             b.setAttribute('aria-disabled', String(stop));
         });
-        // The 6-person allowance is not confirmed for a single night, so no rate is promised there.
-        const extra = Boolean(trip) && state.trip !== 'night' && total > INCLUDED;
+        const extra = Boolean(trip) && total > INCLUDED;
         const hints = [];
         if (extra) hints.push('Extra guests: TTD 100 per person per day.');
-        if (state.trip === 'night' && total > INCLUDED) hints.push("We'll confirm the price for your group size.");
         if (isOvernight() && total === OVERNIGHT_MAX) hints.push('12 people is the most we can take overnight.');
+        if (state.trip === 'daypass' && total === DAY_MAX) hints.push('50 people is the most we can take for the day.');
         setText('group-hint', hints.join(' '));
-        setText('group-error', over ? 'Overnight stays are for up to 12 people. Please lower the number.' : '');
+        setText('group-error', over ? `${isOvernight() ? 'Overnight stays are' : 'Day passes are'} for up to ${groupMax()} people. Please lower the number.` : '');
 
         setText('sum-trip', trip ? trip.name : 'Not chosen yet');
         setText('sum-dates', datesText() || 'Not chosen yet');
