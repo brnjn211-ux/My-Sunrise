@@ -1,0 +1,116 @@
+/* Booking page. Same fonts and colours as the social posts. */
+:root {
+  --cream: #FAF5EC;
+  --paper: #FFFDF9;
+  --navy: #112230;
+  --muted: #465564;   /* 7:1 on cream */
+  --line: #D9D0C0;
+  --control: #7A8590; /* 3:1 on paper, for control borders */
+  --gold: #F7B254;
+  --error: #A3241B;
+  --display: 'Playfair Display', Georgia, serif;
+  --body: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, p, ol, dl, dd, fieldset { margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { background: var(--cream); color: var(--navy); font: 400 1rem/1.5 var(--body); -webkit-text-size-adjust: 100%; }
+a { color: inherit; text-underline-offset: 0.2em; }
+h1, h2 { font-family: var(--display); font-weight: 500; line-height: 1.15; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--navy); color: var(--cream); padding: 0.75rem 1rem; z-index: 2; }
+.skip:focus { top: 1rem; }
+
+.site-header, main, .site-footer { max-width: 70rem; margin-inline: auto; padding-inline: 1.25rem; }
+.site-header { display: flex; justify-content: space-between; align-items: center; padding-block: 0.75rem; }
+.site-header nav { display: flex; gap: 1.25rem; }
+.site-header nav a { padding-block: 0.65rem; font-weight: 500; text-decoration: none; }
+.site-header nav a:hover { text-decoration: underline; }
+.logo img { display: block; width: auto; height: 4rem; }
+
+.intro { padding-block: 0.75rem 1.5rem; }
+.intro h1 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem); }
+.intro p { margin-top: 0.5rem; color: var(--muted); }
+
+.layout { display: grid; gap: 2rem; }
+.steps { display: grid; gap: 2rem; min-width: 0; }
+fieldset { border: 0; min-width: 0; }
+legend { font: 500 1.5rem/1.2 var(--display); padding: 0; margin-bottom: 0.75rem; }
+.hint { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; }
+.error { margin-top: 0.75rem; color: var(--error); font-weight: 600; font-size: 0.9375rem; }
+.hint:empty, .error:empty { display: none; }
+
+.trips { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+.trip { position: relative; display: block; cursor: pointer; }
+.trip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.trip-body { display: flex; flex-direction: column; height: 100%; padding: 0.875rem; background: var(--paper); border: 1px solid var(--control); border-radius: 0.75rem; }
+.trip-name { font-weight: 600; }
+.trip-price { font-size: 1.25rem; font-weight: 700; margin-block: 0.125rem 0.375rem; }
+.trip-info { font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
+.trip:hover .trip-body { border-color: var(--navy); }
+.trip input:checked + .trip-body { background: var(--navy); border-color: var(--navy); color: var(--cream); }
+.trip input:checked + .trip-body .trip-info { color: #D5DBE0; }
+.trip input:checked + .trip-body .trip-price { color: var(--gold); }
+.trip input:focus-visible + .trip-body { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+.field label { display: block; margin-bottom: 0.375rem; font-weight: 600; }
+input[type="date"], select { width: 100%; max-width: 20rem; min-height: 3rem; padding: 0 0.875rem; font: inherit; color: var(--navy); background: var(--paper); border: 1px solid var(--control); border-radius: 0.625rem; -webkit-appearance: none; appearance: none; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+select { padding-right: 2.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23112230' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
+.date-end { margin-top: 0.625rem; font-weight: 600; }
+.date-end:empty { display: none; }
+.check { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; margin-top: 0.375rem; cursor: pointer; }
+.check input { width: 1.375rem; height: 1.375rem; margin: 0; accent-color: var(--navy); }
+#month-row { margin-top: 0.375rem; }
+
+.count-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 0.625rem; border-bottom: 1px solid var(--line); font-weight: 500; }
+.stepper { display: flex; align-items: center; }
+.stepper button { width: 2.75rem; height: 2.75rem; font: 500 1.375rem/1 var(--body); color: var(--navy); background: var(--paper); border: 1px solid var(--control); border-radius: 50%; cursor: pointer; touch-action: manipulation; }
+.stepper button:hover { border-color: var(--navy); }
+.stepper button:active { background: var(--gold); }
+.stepper button[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; background: none; }
+.stepper output { min-width: 3rem; text-align: center; font-weight: 700; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.yesno { display: flex; gap: 0.5rem; }
+.yesno label { position: relative; cursor: pointer; }
+.yesno input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.yesno span { display: grid; place-items: center; min-width: 3.75rem; height: 2.75rem; border: 1px solid var(--control); border-radius: 999px; background: var(--paper); }
+.yesno input:checked + span { background: var(--navy); border-color: var(--navy); color: var(--cream); }
+.yesno input:focus-visible + span { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+.summary { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem; align-self: start; }
+.summary h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.summary dl > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.5rem; border-bottom: 1px solid var(--line); }
+.summary dt { color: var(--muted); }
+.summary dd { text-align: right; font-weight: 600; }
+.separate { margin-top: 0.875rem; font-size: 0.9375rem; }
+.button { display: flex; align-items: center; justify-content: center; min-height: 3.5rem; margin-top: 1.125rem; padding: 0.75rem 1rem; background: var(--gold); color: var(--navy); font-weight: 700; text-align: center; text-decoration: none; border-radius: 999px; }
+.button:hover { background: #FFC373; }
+.button:active { background: #E9A141; }
+.after-button { margin-top: 0.75rem; text-align: center; font-size: 0.9375rem; }
+.call { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--muted); }
+.call a { display: inline-block; padding-block: 0.25rem; color: var(--navy); font-weight: 600; }
+
+.how { margin-block: 3rem; max-width: 42rem; }
+.how h2 { font-size: 1.75rem; margin-bottom: 1rem; }
+.how ol { padding-left: 1.5rem; }
+.how li { padding-left: 0.375rem; margin-bottom: 0.625rem; }
+.how li::marker { font-weight: 700; }
+.how p { margin-top: 1rem; }
+
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+.social { display: flex; gap: 1.25rem; }
+.social a { padding-block: 0.25rem; }
+
+@media (max-width: 22rem) { .trips { grid-template-columns: 1fr; } }
+@media (min-width: 56rem) {
+  .layout { grid-template-columns: minmax(0, 1fr) 23rem; gap: 3.5rem; }
+  .summary { position: sticky; top: 1.5rem; padding: 1.5rem; }
+  .logo img { height: 5rem; }
+  .trip-body { padding: 1.125rem; }
+}
+/* Short screens: a pinned summary could hide its own button */
+@media (max-height: 40rem) { .summary { position: static; } }
+@media (forced-colors: active) {
+  .trip input:checked + .trip-body, .yesno input:checked + span { outline: 3px solid Highlight; }
+}

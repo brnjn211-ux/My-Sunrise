@@ -12,9 +12,8 @@
     <meta property="og:url" content="https://brnjn211-ux.github.io/My-Sunrise/">
     <meta name="twitter:card" content="summary_large_image">
     
-    <link rel="icon" href="assets/logo/logo.svg">
-    <link rel="icon" type="image/svg+xml" href="assets/logo/logo.svg?v=102">
-    <link rel="apple-touch-icon" href="assets/logo/logo.svg?v=102">
+    <link rel="icon" type="image/png" href="assets/web/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/web/icon-192.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +22,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
 
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
 
@@ -62,7 +60,7 @@
             <!-- Center: Logo -->
             <div class="flex justify-center items-center w-1/3">
                 <a href="index.html" class="flex items-center shrink-0">
-                    <img src="assets/logo/logo.svg" alt="My Sunrise" id="nav-logo" class="h-16 md:h-24 w-auto object-contain transition-transform duration-500" />
+                    <img src="assets/web/logo-480.webp" width="480" height="317" alt="My Sunrise" id="nav-logo" class="h-16 md:h-24 w-auto object-contain transition-transform duration-500" />
                 </a>
             </div>
 
@@ -82,7 +80,7 @@
                 </div>
                 <!-- Book CTA -->
                 <div class="shrink-0 magnetic">
-                    <a href="booking.html" class="btn-premium border-charcoal bg-transparent text-charcoal hover:bg-charcoal hover:text-white text-[9px] md:text-sm tracking-widest uppercase font-medium py-2 px-3 md:py-3 md:px-8 shadow-sm">
+                    <a href="booking" class="btn-premium border-charcoal bg-transparent text-charcoal hover:bg-charcoal hover:text-white text-[9px] md:text-sm tracking-widest uppercase font-medium py-2 px-3 md:py-3 md:px-8 shadow-sm">
                         <span class="relative z-10">Book</span>
                     </a>
                 </div>
@@ -93,7 +91,7 @@
     <section class="min-h-[100vh] w-full relative flex items-center pt-56 pb-24 px-6 md:px-16 overflow-hidden" id="hero">
         
         <div class="absolute inset-0 z-0 img-wrap bg-charcoal">
-            <img src="assets/hero.jpg" class="absolute -top-[10%] left-0 w-full h-[120%] object-cover object-center parallax-bg" alt="Waterfront View" />
+            <img src="assets/web/hero-1600.webp" srcset="assets/web/hero-480.webp 480w, assets/web/hero-800.webp 800w, assets/web/hero-1200.webp 1200w, assets/web/hero-1600.webp 1600w" sizes="100vw" width="1600" height="2134" fetchpriority="high" class="absolute -top-[10%] left-0 w-full h-[120%] object-cover object-center parallax-bg" alt="Waterfront View" />
             <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/60 to-charcoal/20"></div>
         </div>
         
@@ -152,10 +150,10 @@
                     
                     <div class="swiper outside-swiper w-full aspect-[4/5] rounded-2xl overflow-hidden cursor-grab bg-charcoal relative group">
                         <div class="swiper-wrapper">
-                            <div class="swiper-slide"><img src="assets/outside/outside1.jpg" class="w-full h-full object-cover"></div>
-                            <div class="swiper-slide"><img src="assets/outside/outside2.jpg" class="w-full h-full object-cover"></div>
-                            <div class="swiper-slide"><img src="assets/outside/outside3.jpeg" class="w-full h-full object-cover"></div>
-                            <div class="swiper-slide"><img src="assets/outside/outside4.jpg" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/outside1-800.webp" srcset="assets/web/outside1-480.webp 480w, assets/web/outside1-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="767" loading="lazy" decoding="async" alt="Outdoor area at My Sunrise" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/outside2-800.webp" srcset="assets/web/outside2-480.webp 480w, assets/web/outside2-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="1067" loading="lazy" decoding="async" alt="Outdoor area at My Sunrise by the water" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/outside3-800.webp" srcset="assets/web/outside3-480.webp 480w, assets/web/outside3-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="1067" loading="lazy" decoding="async" alt="Outside at My Sunrise" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/outside4-800.webp" srcset="assets/web/outside4-480.webp 480w, assets/web/outside4-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="1067" loading="lazy" decoding="async" alt="Waterfront at My Sunrise" class="w-full h-full object-cover"></div>
                         </div>
                         <div class="swiper-pagination outside-pagination mb-2"></div>
                     </div>
@@ -171,12 +169,12 @@
                     
                     <div class="swiper inside-swiper w-full aspect-[4/5] rounded-2xl overflow-hidden cursor-grab bg-charcoal">
                         <div class="swiper-wrapper">
-                            <div class="swiper-slide"><img src="assets/inside/living.jpeg" class="w-full h-full object-cover"></div>
-                            <div class="swiper-slide"><img src="assets/inside/kitchen.jpeg" class="w-full h-full object-cover"></div>
-                            <div class="swiper-slide"><img src="assets/inside/master.jpeg" class="w-full h-full object-cover"></div>
-                            <div class="swiper-slide"><img src="assets/inside/masterbath.jpg" class="w-full h-full object-cover"></div>
-                            <div class="swiper-slide"><img src="assets/inside/guest.jpg" class="w-full h-full object-cover"></div>
-                            <div class="swiper-slide"><img src="assets/inside/guestbath.jpg" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/living-800.webp" srcset="assets/web/living-480.webp 480w, assets/web/living-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="1067" loading="lazy" decoding="async" alt="Living area" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/kitchen-800.webp" srcset="assets/web/kitchen-480.webp 480w, assets/web/kitchen-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="1404" loading="lazy" decoding="async" alt="Kitchen" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/master-800.webp" srcset="assets/web/master-480.webp 480w, assets/web/master-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="1067" loading="lazy" decoding="async" alt="Main bedroom" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/masterbath-800.webp" srcset="assets/web/masterbath-480.webp 480w, assets/web/masterbath-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="1067" loading="lazy" decoding="async" alt="Main bathroom" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/guest-800.webp" srcset="assets/web/guest-480.webp 480w, assets/web/guest-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="1067" loading="lazy" decoding="async" alt="Guest bedroom" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/guestbath-800.webp" srcset="assets/web/guestbath-480.webp 480w, assets/web/guestbath-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="1067" loading="lazy" decoding="async" alt="Guest bathroom" class="w-full h-full object-cover"></div>
                         </div>
                         <div class="swiper-pagination inside-pagination mb-2"></div>
                     </div>
@@ -192,10 +190,10 @@
                     
                     <div class="swiper night-swiper w-full aspect-[4/5] rounded-2xl overflow-hidden cursor-grab bg-charcoal">
                         <div class="swiper-wrapper">
-                            <div class="swiper-slide"><img src="assets/night/night1.jpg" class="w-full h-full object-cover"></div>
-                            <div class="swiper-slide"><img src="assets/night/night2.jpeg" class="w-full h-full object-cover"></div>
-                            <div class="swiper-slide"><img src="assets/night/night3.jpeg" class="w-full h-full object-cover"></div>
-                            <div class="swiper-slide"><img src="assets/night/night4.jpeg" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/night1-800.webp" srcset="assets/web/night1-480.webp 480w, assets/web/night1-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="1067" loading="lazy" decoding="async" alt="My Sunrise in the evening" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/night2-800.webp" srcset="assets/web/night2-480.webp 480w, assets/web/night2-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="900" loading="lazy" decoding="async" alt="My Sunrise at night" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/night3-800.webp" srcset="assets/web/night3-480.webp 480w, assets/web/night3-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="900" loading="lazy" decoding="async" alt="My Sunrise at night" class="w-full h-full object-cover"></div>
+                            <div class="swiper-slide"><img src="assets/web/night4-800.webp" srcset="assets/web/night4-480.webp 480w, assets/web/night4-800.webp 800w" sizes="(min-width: 1024px) 40vw, 85vw" width="800" height="974" loading="lazy" decoding="async" alt="My Sunrise at night" class="w-full h-full object-cover"></div>
                         </div>
                         <div class="swiper-pagination night-pagination mb-2"></div>
                     </div>
@@ -209,7 +207,7 @@
         <div class="max-w-[120rem] mx-auto flex flex-col md:flex-row justify-between items-center gap-12 border-b border-charcoal/10 pb-16">
             
             <div class="w-full md:w-1/2 flex justify-start">
-                <img src="assets/logo/logo.svg" alt="My Sunrise" class="w-full max-w-[300px] md:max-w-[500px] object-contain">
+                <img src="assets/web/logo-960.webp" width="960" height="634" loading="lazy" alt="My Sunrise" class="w-full max-w-[300px] md:max-w-[500px] object-contain">
             </div>
 
             <div class="w-full md:w-1/2 flex flex-col md:items-end text-left md:text-right gap-6">
@@ -218,7 +216,7 @@
                     Reach out to secure your dates and start planning your perfect getaway.
                 </p>
                 <div class="magnetic mt-4 inline-block">
-                    <a href="booking.html" class="btn-premium text-charcoal border-charcoal text-sm tracking-widest uppercase font-medium text-center">
+                    <a href="booking" class="btn-premium text-charcoal border-charcoal text-sm tracking-widest uppercase font-medium text-center">
                         <span class="relative z-10">Book Your Stay</span>
                     </a>
                 </div>
@@ -238,7 +236,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="js/visit.js"></script>
     <script src="js/main.js"></script>
-    <script>lucide.createIcons();</script>
 </body>
 </html>

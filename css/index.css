@@ -57,12 +57,15 @@ body::after {
 
 /* Animations */
 .line-mask { overflow: hidden; display: block; }
-.line-mask span {
+/* CSS only, so headlines never wait for JavaScript */
+.line-mask > span {
   display: block;
-  transform: translateY(110%);
-  transition: transform 1.5s var(--ease-editorial);
+  animation: line-up 0.8s var(--ease-editorial) both;
 }
-.line-mask.is-visible span { transform: translateY(0); }
+@keyframes line-up { from { transform: translateY(110%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .line-mask > span { animation: none; }
+}
 
 /* Premium Buttons */
 .btn-premium {

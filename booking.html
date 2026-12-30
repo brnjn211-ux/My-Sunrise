@@ -3,209 +3,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="My Sunrise - Request to Book your exclusive getaway.">
-    <title>Booking | My Sunrise</title>
-    
-    <link rel="icon" href="assets/logo/logo.svg">
-    <link rel="icon" type="image/svg+xml" href="assets/logo/logo.svg?v=102">
-    <link rel="apple-touch-icon" href="assets/logo/logo.svg?v=102">
+    <meta name="description" content="Check your dates at My Sunrise, a private waterfront rental on Gasparee Island, Trinidad. Choose your trip, dates and group, then send them on WhatsApp.">
+    <title>Check your dates | My Sunrise</title>
+    <meta name="theme-color" content="#FAF5EC">
+
+    <link rel="icon" type="image/png" href="assets/web/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/web/icon-192.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
-
-
-    
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              alabaster: '#F9F8F6', 
-              white: '#FFFFFF',
-              charcoal: '#111111', 
-              gold: '#C29B57',
-              cream: '#F5F0E6',
-            },
-            fontFamily: {
-              display: ['"Cormorant"', 'serif'],
-              body: ['"Outfit"', 'sans-serif'],
-            }
-          }
-        }
-      }
-    </script>
-    <link rel="stylesheet" href="css/index.css">
-    
-
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/booking.css">
 </head>
-<body class="bg-alabaster text-charcoal antialiased min-h-screen flex flex-col">
+<body>
+    <a class="skip" href="#main">Skip to booking</a>
 
-      <nav class="fixed top-0 left-0 w-full z-50 bg-cream/95 backdrop-blur-xl border-b border-charcoal/10 shadow-sm" id="navbar" style="transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;">
-        <div class="flex justify-between items-center pl-4 pr-4 md:pl-8 md:pr-10 py-3">
+    <header class="site-header">
+        <nav aria-label="Main">
+            <a href="/">Home</a>
+            <a href="about">Property</a>
+        </nav>
+        <a href="/" class="logo"><img src="assets/web/logo-480.webp" width="480" height="317" alt="My Sunrise home"></a>
+    </header>
 
-            <!-- Left: Nav Links -->
-            <div class="flex flex-col md:flex-row items-start md:items-center gap-1 md:gap-8 font-body text-[10px] md:text-sm tracking-widest uppercase w-1/3 justify-start">
-                <div class="magnetic"><a href="index.html" class="nav-link text-charcoal hover:text-gold transition-colors hover-lift">Home</a></div>
-                <div class="magnetic"><a href="about.html" class="nav-link text-charcoal hover:text-gold transition-colors hover-lift">Property</a></div>
-            </div>
-
-            <!-- Center: Logo -->
-            <div class="flex justify-center items-center w-1/3">
-                <a href="index.html" class="flex items-center shrink-0">
-                    <img src="assets/logo/logo.svg" alt="My Sunrise" id="nav-logo" class="h-16 md:h-24 w-auto object-contain transition-transform duration-500" />
-                </a>
-            </div>
-
-            <!-- Right: Socials (stacked on mobile) + Book button -->
-            <div class="flex items-center justify-end gap-2 md:gap-6 w-1/3">
-                <!-- Socials: stacked vertically on mobile, row on md+ -->
-                <div class="flex flex-col md:flex-row items-end md:items-center gap-1.5 md:gap-4 border-r border-charcoal/20 pr-2 md:pr-6">
-                    <a href="https://www.instagram.com/mysunriseddi/" target="_blank" aria-label="Instagram" class="text-charcoal hover:text-gold transition-colors">
-                        <svg class="w-3.5 h-3.5 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" /></svg>
-                    </a>
-                    <a href="https://www.facebook.com/ddimysunriseA3" target="_blank" aria-label="Facebook" class="text-charcoal hover:text-gold transition-colors">
-                        <svg class="w-3.5 h-3.5 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
-                    </a>
-                    <a href="https://www.tiktok.com/@mysunriseddi" target="_blank" aria-label="TikTok" class="text-charcoal hover:text-gold transition-colors">
-                        <svg class="w-3.5 h-3.5 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-                    </a>
-                </div>
-                <!-- Book CTA -->
-                <div class="shrink-0 magnetic">
-                    <a href="booking.html" class="btn-premium border-charcoal bg-transparent text-charcoal hover:bg-charcoal hover:text-white text-[9px] md:text-sm tracking-widest uppercase font-medium py-2 px-3 md:py-3 md:px-8 shadow-sm">
-                        <span class="relative z-10">Book</span>
-                    </a>
-                </div>
-            </div>
+    <main id="main">
+        <div class="intro">
+            <h1>Check your dates</h1>
+            <p>Tell us your trip, dates and group. We'll answer on WhatsApp.</p>
         </div>
-    </nav>
 
-    <section class="flex-grow w-full relative pt-56 lg:pt-48 pb-24 px-6 md:px-16 max-w-4xl mx-auto z-10" id="booking-section">
-        
-        <div class="flex flex-col gap-10">
-            <div>
-                <div class="flex items-center gap-4 mb-4">
-                    <span class="font-body tracking-widest text-gold text-xs uppercase flex items-center gap-3 font-semibold">
-                        <span class="w-8 h-[2px] bg-gold block"></span> Private Booking
-                    </span>
-                </div>
-                <h1 class="font-display text-5xl md:text-7xl text-charcoal mb-4">Reserve Your<br><span class="italic text-gold">Island Escape.</span></h1>
-                <p class="font-body text-charcoal/60 text-lg font-light leading-relaxed max-w-xl">Connect directly with the host to coordinate your stay. We tailor every booking individually to ensure a seamless DDI experience.</p>
-            </div>
-
-            <div class="bg-white border border-charcoal/10 rounded-[2.5rem] p-8 md:p-12 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] flex flex-col gap-8 relative overflow-hidden group">
-                <div class="absolute -top-32 -left-32 w-80 h-80 bg-gold/5 rounded-full blur-3xl transition-colors duration-1000 group-hover:bg-gold/10 pointer-events-none"></div>
-                
-                <div class="relative z-10">
-                    <div class="mb-5">
-                        <h3 class="font-display font-medium text-2xl text-charcoal">Direct Inquiries</h3>
+        <form id="booking-form" class="layout" novalidate>
+            <div class="steps">
+                <fieldset id="step-trip" aria-describedby="trip-error">
+                    <legend>Trip</legend>
+                    <div class="trips">
+                        <label class="trip">
+                            <input type="radio" name="trip" value="weekend">
+                            <span class="trip-body">
+                                <span class="trip-name">Weekend stay</span>
+                                <span class="trip-price">TTD 3,000</span>
+                                <span class="trip-info">Friday to Sunday</span>
+                                <span class="trip-info">Up to 6 people</span>
+                            </span>
+                        </label>
+                        <label class="trip">
+                            <input type="radio" name="trip" value="weekday">
+                            <span class="trip-body">
+                                <span class="trip-name">Weekday stay</span>
+                                <span class="trip-price">TTD 3,000</span>
+                                <span class="trip-info">Monday to Thursday, 3 nights</span>
+                                <span class="trip-info">Up to 6 people</span>
+                            </span>
+                        </label>
+                        <label class="trip">
+                            <input type="radio" name="trip" value="night">
+                            <span class="trip-body">
+                                <span class="trip-name">Single night</span>
+                                <span class="trip-price">TTD 2,000</span>
+                                <span class="trip-info">Check-out 5:30 pm the next day</span>
+                            </span>
+                        </label>
+                        <label class="trip">
+                            <input type="radio" name="trip" value="daypass">
+                            <span class="trip-body">
+                                <span class="trip-name">Day pass</span>
+                                <span class="trip-price">TTD 1,000</span>
+                                <span class="trip-info">Monday to Thursday</span>
+                                <span class="trip-info">Up to 6 people</span>
+                            </span>
+                        </label>
                     </div>
-                    <p class="font-body text-charcoal/60 text-sm leading-relaxed mb-6">
-                        Connect with the host via WhatsApp to discuss your preferred dates, party size, and tailor your experience. Once aligned, your stay will be secured directly.
-                    </p>
-                </div>
+                    <p class="hint">Rental only. Boat and parking not included.</p>
+                    <p class="error" id="trip-error" role="alert"></p>
+                </fieldset>
 
-                <div class="border-t border-charcoal/10 pt-6">
-                    <h4 class="font-body font-semibold text-[10px] uppercase text-charcoal/40 tracking-widest mb-4">Suggested Details for Inquiry</h4>
-                    <ul class="space-y-3 font-body text-sm text-charcoal/70">
-                        <li class="flex items-center gap-3">
-                            <i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i>
-                            Your preferred dates or general month
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i>
-                            Total number of overnight guests (maximum 12)
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i>
-                            Type of retreat (weekday getaway, weekend package, day-pass visitors)
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="flex flex-col gap-4 border-t border-charcoal/10 pt-6">
-                    <div class="flex flex-col gap-2">
-                        <label for="preferred-dates" class="font-body font-semibold text-[10px] uppercase text-charcoal/50 tracking-widest">Preferred Dates</label>
-                        <input type="text" id="preferred-dates" placeholder="e.g. July 10 - July 14, 2026" class="bg-alabaster border rounded-xl border-charcoal/5 p-4 text-charcoal font-body text-sm focus:outline-none focus:border-gold transition-colors shadow-inner shadow-black/5">
+                <fieldset id="step-dates">
+                    <legend>Dates</legend>
+                    <div id="date-row" class="date-row">
+                        <div class="field">
+                            <label for="start-date" id="start-label">Arrival date</label>
+                            <input type="date" id="start-date" aria-describedby="date-hint date-error">
+                        </div>
+                        <p class="date-end" id="date-end" aria-live="polite"></p>
                     </div>
-                </div>
+                    <label class="check"><input type="checkbox" id="flexible"> <span>I'm flexible</span></label>
+                    <div class="field" id="month-row" hidden>
+                        <label for="flex-month">Which month?</label>
+                        <select id="flex-month" aria-describedby="date-error"></select>
+                    </div>
+                    <p class="hint" id="date-hint" aria-live="polite"></p>
+                    <p class="error" id="date-error" role="alert"></p>
+                </fieldset>
 
-                <div class="magnetic w-full mt-2">
-                    <a id="whatsapp-btn" href="https://wa.me/18682962467?text=Hi!%20I'm%20interested%20in%20booking%20My%20Sunrise.%20Could%20you%20please%20provide%20available%20dates%20for%20our%20stay?" target="_blank" class="w-full btn-premium border-charcoal bg-charcoal text-white hover:text-charcoal hover:bg-transparent hover:border-charcoal text-sm tracking-widest uppercase font-medium py-4 text-center block shadow-sm flex items-center justify-center gap-2">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.966a9.78 9.78 0 00-6.978-2.879c-5.443 0-9.866 4.372-9.87 9.802 0 1.714.456 3.395 1.32 4.896l-.997 3.637 3.72-.941zm11.517-5.59c-.243-.122-1.439-.713-1.662-.795-.223-.082-.385-.122-.547.122-.162.245-.626.795-.768.956-.142.162-.284.183-.527.061-.243-.122-1.026-.38-1.954-1.216-.722-.647-1.21-1.447-1.352-1.691-.142-.245-.015-.378.107-.499.11-.11.243-.286.365-.429.122-.142.162-.245.243-.408.082-.162.041-.306-.021-.429-.062-.122-.547-1.32-.749-1.808-.197-.478-.397-.413-.547-.421-.14-.007-.304-.008-.468-.008a.9.9 0 00-.649.306c-.223.245-.851.837-.851 2.041 0 1.204.871 2.367.992 2.531.122.163 1.714 2.633 4.153 3.692.58.252(1.033.402 1.385.515.583.186 1.113.16 1.531.097.466-.07 1.439-.588 1.642-1.157.203-.57.203-1.06.142-1.157-.061-.097-.223-.138-.466-.26z" />
-                        </svg>
-                        Book Now
-                    </a>
-                </div>
+                <fieldset id="step-group">
+                    <legend>Group</legend>
+                    <div class="count-row">
+                        <span id="adults-label">Adults</span>
+                        <div class="stepper" role="group" aria-labelledby="adults-label">
+                            <button type="button" data-count="adults" data-by="-1" aria-label="One adult fewer">&minus;</button>
+                            <output id="adults" aria-live="polite">2</output>
+                            <button type="button" data-count="adults" data-by="1" aria-label="One adult more">+</button>
+                        </div>
+                    </div>
+                    <div class="count-row">
+                        <span id="children-label">Children</span>
+                        <div class="stepper" role="group" aria-labelledby="children-label">
+                            <button type="button" data-count="children" data-by="-1" aria-label="One child fewer">&minus;</button>
+                            <output id="children" aria-live="polite">0</output>
+                            <button type="button" data-count="children" data-by="1" aria-label="One child more">+</button>
+                        </div>
+                    </div>
+                    <div class="count-row" role="radiogroup" aria-labelledby="pets-label">
+                        <span id="pets-label">Bringing pets?</span>
+                        <div class="yesno">
+                            <label><input type="radio" name="pets" value="No" checked><span>No</span></label>
+                            <label><input type="radio" name="pets" value="Yes"><span>Yes</span></label>
+                        </div>
+                    </div>
+                    <p class="hint" id="group-hint" aria-live="polite"></p>
+                    <p class="error" id="group-error" role="alert"></p>
+                </fieldset>
             </div>
-        </div>
 
-    </section>
+            <section class="summary" aria-labelledby="summary-title">
+                <h2 id="summary-title">Your trip</h2>
+                <dl>
+                    <div><dt>Trip</dt><dd id="sum-trip"></dd></div>
+                    <div><dt>Dates</dt><dd id="sum-dates"></dd></div>
+                    <div><dt>Group</dt><dd id="sum-group"></dd></div>
+                    <div><dt>Pets</dt><dd id="sum-pets"></dd></div>
+                    <div id="sum-rental-row"><dt>Rental</dt><dd id="sum-rental"></dd></div>
+                    <div id="sum-extra-row" hidden><dt>Extra guests</dt><dd>TTD 100 per person per day</dd></div>
+                </dl>
+                <p class="separate"><strong>Paid separately:</strong> boat TTD 100 per person round trip; parking TTD 50 per vehicle with driver, TTD 30 per passenger.</p>
+                <a id="whatsapp-btn" class="button" href="https://wa.me/18682962467?text=Hi!%20I'd%20like%20to%20check%20My%20Sunrise.">Check these dates on WhatsApp</a>
+                <p class="after-button">No payment now. We'll confirm your dates first.</p>
+                <p class="call">No WhatsApp? Call Brandon on <a href="tel:+18682962467">(868)&nbsp;296-2467</a> or Allison on <a href="tel:+18683623175">(868)&nbsp;362-3175</a>.</p>
+            </section>
+        </form>
 
-    <footer class="bg-white text-charcoal pt-24 pb-12 px-6 md:px-16 border-t border-charcoal/5 mt-auto">
-        <div class="max-w-[120rem] mx-auto flex flex-col md:flex-row justify-between items-center gap-12 border-b border-charcoal/10 pb-16">
-            
-            <div class="w-full md:w-1/2 flex justify-start">
-                <img src="assets/logo/logo.svg" alt="My Sunrise" class="w-full max-w-[300px] md:max-w-[500px] object-contain">
-            </div>
+        <section class="how" aria-labelledby="how-title">
+            <h2 id="how-title">How booking works</h2>
+            <ol>
+                <li>We confirm your dates.</li>
+                <li>We hold them for up to 24 hours while you send the deposit by bank transfer.</li>
+                <li>Once it arrives you're booked, and you pay the balance before arrival.</li>
+            </ol>
+            <p><strong>The deposit is non-refundable.</strong> It is 50% of the rental for multi-day stays, or TTD 1,000 for a single day.</p>
+        </section>
+    </main>
 
-            <div class="w-full md:w-1/2 flex flex-col md:items-end text-left md:text-right gap-6">
-                <div class="flex flex-col gap-4 font-body text-sm text-charcoal/60 mt-4 md:mt-0">
-                    <strong class="text-charcoal mb-2 tracking-widest uppercase text-xs">Direct Contact</strong>
-                    <p>Brandon: (868) 296-2467</p>
-                    <p>Allison: (868) 362-3175</p>
-                </div>
-            </div>
-            
-        </div>
-        
-        <div class="max-w-[120rem] mx-auto pt-8 flex flex-col md:flex-row justify-between items-center text-xs font-body text-charcoal/40 tracking-widest uppercase gap-6">
-            <p>&copy; 2026 My Sunrise.</p>
-            <div class="flex gap-8">
-                <a href="#" class="hover:text-gold transition-colors hover-lift">Privacy Policy</a>
-                <a href="#" class="hover:text-gold transition-colors hover-lift">Terms of Service</a>
-            </div>
-        </div>
+    <footer class="site-footer">
+        <p>&copy; 2026 My Sunrise. Gasparee Island, Trinidad.</p>
+        <p class="social">
+            <a href="https://www.instagram.com/mysunriseddi/">Instagram</a>
+            <a href="https://www.facebook.com/ddimysunriseA3">Facebook</a>
+            <a href="https://www.tiktok.com/@mysunriseddi">TikTok</a>
+        </p>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-    <script src="js/main.js"></script>
-    
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            // Page Entrance Animation
-            gsap.from("#booking-section", {
-                y: 40,
-                opacity: 0,
-                duration: 1.2,
-                ease: "power3.out",
-                delay: 0.2
-            });
-
-            // Dynamic WhatsApp URL builder
-            const datesInput = document.getElementById("preferred-dates");
-            const whatsappBtn = document.getElementById("whatsapp-btn");
-
-            whatsappBtn.addEventListener("click", (e) => {
-                const datesValue = datesInput.value.trim();
-                let text = "Hi! I'm interested in booking My Sunrise. Could you please provide available dates for our stay?";
-                
-                if (datesValue) {
-                    text = `Hi! I'd like to check availability for My Sunrise for the following dates: ${datesValue}. Could you please let me know if they are open?`;
-                }
-                
-                whatsappBtn.href = `https://wa.me/18682962467?text=${encodeURIComponent(text)}`;
-            });
-        });
-    </script>
+    <script src="js/visit.js"></script>
+    <script src="js/booking.js"></script>
 </body>
 </html>

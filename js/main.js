@@ -227,12 +227,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }, { passive: true });
     }
 
-    // 3. Hero Text Reveal
-    const heroLines = document.querySelectorAll(".line-mask span");
-    if(heroLines.length > 0) {
-        gsap.to(heroLines, { y: 0, duration: 1.5, stagger: 0.15, ease: "power4.out", delay: 0.2 });
-    }
-
     // 4. Hero Scroll Indicator Animation
     if(document.querySelector(".scroll-indicator")) {
         gsap.to(".scroll-indicator", { opacity: 1, duration: 1, delay: 1.5 });
