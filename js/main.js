@@ -6,18 +6,18 @@ const AVAILABILITY_SIGNAL = {
 };
 
 // Monthly Special Configuration
+// Shows only while isActive is true AND endDate has not passed. Never shows on the booking page.
 const MONTHLY_SPECIAL = {
-    isActive: true, // Toggle this to true/false to turn the toast on/off
-    title: "September Special",
-    subtitle: "Available Mondays - Thursdays only.",
-    price: "Only $1000",
-    bullets: [
-        "Stay for the day (8:00 AM - 5:30 PM)",
-        "Covers up to 6 persons",
-        "Additional guests: $100 per person",
-        "Children 10 & under are free"
-    ]
+    isActive: false,
+    endDate: "", // Last day to show it, Trinidad time, as "YYYY-MM-DD". Required.
+    title: "",
+    subtitle: "",
+    price: "",
+    bullets: []
 };
+
+const isBookingPage = /\/booking(\.html)?\/?$/.test(window.location.pathname);
+const specialIsCurrent = Date.now() <= Date.parse(`${MONTHLY_SPECIAL.endDate}T23:59:59-04:00`);
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 1.6 Monthly Special Toast
-    if (MONTHLY_SPECIAL.isActive) {
+    if (MONTHLY_SPECIAL.isActive && specialIsCurrent && !isBookingPage) {
         const specialState = sessionStorage.getItem('specialState') || 'unseen';
 
         const specialHTML = `
@@ -131,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         ${MONTHLY_SPECIAL.title}
                     </span>
                     <h3 style="font-family:'Outfit',sans-serif; font-size:2.25rem; color:#111; line-height:1; letter-spacing:-0.02em; margin-bottom:6px;">
-                        ${MONTHLY_SPECIAL.price.replace('$1000', '<span style="font-style:italic;color:#C29B57;font-family:\'Cormorant\',serif;">$1000</span>')}
+                        ${MONTHLY_SPECIAL.price}
                     </h3>
                     <p style="font-family:'Outfit',sans-serif; color:rgba(17,17,17,0.45); font-size:11px; text-transform:uppercase; letter-spacing:0.15em; font-weight:600;">${MONTHLY_SPECIAL.subtitle}</p>
                 </div>
