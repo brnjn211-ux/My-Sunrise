@@ -6,7 +6,7 @@ const AVAILABILITY_SIGNAL = {
 };
 
 // Monthly Special Configuration
-// Shows only while isActive is true AND endDate has not passed. Never shows on the booking page.
+// Shows only while isActive is true AND endDate has not passed. Shows on the property page only.
 const MONTHLY_SPECIAL = {
     isActive: false,
     endDate: "", // Last day to show it, Trinidad time, as "YYYY-MM-DD". Required.
@@ -24,16 +24,18 @@ gsap.registerPlugin(ScrollTrigger);
 document.addEventListener("DOMContentLoaded", () => {
     
     // 1. Smooth Scroll Setup (Lenis)
-    const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smooth: true,
-    });
-    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time)=>{ lenis.raf(time * 1000) });
-    gsap.ticker.lagSmoothing(0);
+    // Mouse users only: on touch screens and with reduced motion, scrolling stays native
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
+    if (finePointer) {
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smooth: true,
+        });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => { lenis.raf(time * 1000) });
+        gsap.ticker.lagSmoothing(0);
+    }
 
     // 1.5 Availability Signal Banner
     let bannerHeight = 0;
@@ -227,12 +229,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }, { passive: true });
     }
 
-    // 4. Hero Scroll Indicator Animation
-    if(document.querySelector(".scroll-indicator")) {
-        gsap.to(".scroll-indicator", { opacity: 1, duration: 1, delay: 1.5 });
-        gsap.to(".scroll-dot", { y: 64, duration: 1.5, repeat: -1, ease: "power2.inOut" });
-    }
-
     // 5. Hero Background Parallax
     if(document.querySelector(".parallax-bg")) {
         gsap.to(".parallax-bg", {
@@ -262,7 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 8. MAGNETIC BUTTONS 
-    const magneticElements = document.querySelectorAll('.magnetic');
+    const magneticElements = finePointer ? document.querySelectorAll('.magnetic') : [];
     magneticElements.forEach((elem) => {
         elem.addEventListener('mousemove', (e) => {
             const rect = elem.getBoundingClientRect();
@@ -274,21 +270,4 @@ document.addEventListener("DOMContentLoaded", () => {
             gsap.to(elem, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.3)" });
         });
     });
-
-    // 9. SWIPER SLIDERS
-    const commonSwiperConfig = {
-        loop: true,
-        grabCursor: true,
-        speed: 1000, 
-    };
-
-    if(document.querySelector('.outside-swiper')) {
-        new Swiper('.outside-swiper', { ...commonSwiperConfig, autoplay: { delay: 4000, disableOnInteraction: false }, pagination: { el: '.outside-pagination', clickable: true } });
-    }
-    if(document.querySelector('.inside-swiper')) {
-        new Swiper('.inside-swiper', { ...commonSwiperConfig, autoplay: { delay: 4500, disableOnInteraction: false }, pagination: { el: '.inside-pagination', clickable: true } });
-    }
-    if(document.querySelector('.night-swiper')) {
-        new Swiper('.night-swiper', { ...commonSwiperConfig, autoplay: { delay: 5000, disableOnInteraction: false }, pagination: { el: '.night-pagination', clickable: true } });
-    }
 });
