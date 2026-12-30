@@ -1,4 +1,4 @@
-// Booking page: four choices, then a filled-in WhatsApp message. Nothing is sent or stored on a server.
+// Booking page: a request that My Sunrise approves by hand. A few choices, then a filled-in WhatsApp message. Nothing is sent or stored on a server.
 (() => {
     const WHATSAPP = '18682962467';
     const OVERNIGHT_MAX = 12;
@@ -8,10 +8,10 @@
 
     // days: allowed arrival days, 0 = Sunday. null = any day.
     const TRIPS = {
-        weekend: { name: 'Weekend stay', message: 'Weekend stay (Fri-Sun)', days: [5], nights: 2, price: 'TTD 3,000', rule: 'Weekend stays start on a Friday.' },
-        weekday: { name: 'Weekday stay', message: 'Weekday stay (Mon-Thu)', days: [1], nights: 3, price: 'TTD 3,000', rule: 'Weekday stays start on a Monday.' },
-        night: { name: 'Single night', message: 'Single night', days: null, nights: 1, price: 'TTD 2,000', rule: "Pick any night. We'll confirm it's open." },
-        daypass: { name: 'Day pass', message: 'Day pass', days: [1, 2, 3, 4], nights: 0, price: 'TTD 1,000', rule: 'Day passes run Monday to Thursday.' }
+        weekend: { name: 'Weekend stay', message: 'Weekend stay (Fri-Sun)', days: [5], nights: 2, price: 'TTD 3,000', deposit: 'TTD 1,500', rule: 'Weekend stays start on a Friday.' },
+        weekday: { name: 'Weekday stay', message: 'Weekday stay (Mon-Thu)', days: [1], nights: 3, price: 'TTD 3,000', deposit: 'TTD 1,500', rule: 'Weekday stays start on a Monday.' },
+        night: { name: 'Single night', message: 'Single night', days: null, nights: 1, price: 'TTD 2,000', deposit: 'TTD 1,000', rule: "Pick any night. We'll confirm it's open." },
+        daypass: { name: 'Day pass', message: 'Day pass', days: [1, 2, 3, 4], nights: 0, price: 'TTD 1,000', deposit: 'TTD 1,000', rule: 'Day passes run Monday to Thursday.' }
     };
     const SOURCES = { ig: 'Instagram', fb: 'Facebook', tt: 'TikTok' };
     const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -43,14 +43,17 @@
         return d;
     };
 
-    const state = { trip: '', date: '', flexible: false, month: '', adults: 2, children: 0, pets: 'No' };
-    let note = '';
+    // adults = age 10 and up, children = under 10 (free on the boat). second = optional second-choice date.
+    const state = { trip: '', date: '', second: '', flexible: false, month: '', adults: 2, children: 0, pets: 'No', name: '' };
+    const notes = { date: '', second: '' };
 
     // ---- Restore answers, then apply ?trip= from the link that was tapped ----
     try {
         const saved = JSON.parse(read(STORE)) || {};
         if (TRIPS[saved.trip]) state.trip = saved.trip;
         if (/^\d{4}-\d\d-\d\d$/.test(saved.date)) state.date = saved.date;
+        if (/^\d{4}-\d\d-\d\d$/.test(saved.second)) state.second = saved.second;
+        if (typeof saved.name === 'string') state.name = saved.name.slice(0, 60);
         if (/^\d{4}-\d\d$/.test(saved.month)) state.month = saved.month;
         state.flexible = saved.flexible === true;
         if (Number.isInteger(saved.adults) && saved.adults >= 1 && saved.adults <= 99) state.adults = saved.adults;
@@ -67,11 +70,12 @@
         history.replaceState(null, '', url);
     }
 
-    const dateOk = () => {
+    const dateOk = (key = 'date') => {
         const trip = TRIPS[state.trip];
-        return Boolean(trip && state.date && state.date >= today() && state.date <= lastDate() && allowed(trip, state.date));
+        const iso = state[key];
+        return Boolean(trip && iso && iso >= today() && iso <= lastDate() && allowed(trip, iso));
     };
-    const dropBadDate = () => { if (state.trip && state.date && !dateOk()) state.date = ''; };
+    const dropBadDate = () => ['date', 'second'].forEach((key) => { if (state.trip && state[key] && !dateOk(key)) state[key] = ''; });
     dropBadDate();
 
     // ---- Month list: this month and the next 12 ----
@@ -87,8 +91,16 @@
     const isOvernight = () => Boolean(state.trip) && TRIPS[state.trip].nights > 0;
     const groupMax = () => (state.trip && !isOvernight() ? DAY_MAX : OVERNIGHT_MAX);
     const groupText = () => {
-        const adults = `${state.adults} ${state.adults === 1 ? 'adult' : 'adults'}`;
-        return state.children ? `${adults}, ${state.children} ${state.children === 1 ? 'child' : 'children'}` : adults;
+        const all = `${people()} ${people() === 1 ? 'person' : 'people'}`;
+        return state.children ? `${all} (${state.children} under 10)` : all;
+    };
+    const stayText = (key) => {
+        if (!dateOk(key)) return '';
+        const start = state[key];
+        const { nights } = TRIPS[state.trip];
+        if (!nights) return show(start);
+        const end = addDays(start, nights);
+        return `${show(start, start.slice(0, 4) !== end.slice(0, 4))} to ${show(end)}`;
     };
     const datesText = () => {
         if (state.flexible) {
@@ -96,20 +108,25 @@
             const [y, m] = state.month.split('-').map(Number);
             return `Flexible, ${MONTHS[m - 1]} ${y}`;
         }
-        if (!dateOk()) return '';
-        const { nights } = TRIPS[state.trip];
-        if (!nights) return show(state.date);
-        const end = addDays(state.date, nights);
-        return `${show(state.date, state.date.slice(0, 4) !== end.slice(0, 4))} to ${show(end)}`;
+        return stayText('date');
     };
+    const secondText = () => (state.flexible || state.second === state.date ? '' : stayText('second'));
+    const cleanName = () => state.name.trim().replace(/\s+/g, ' ');
     const message = () => {
+        const trip = TRIPS[state.trip];
         const lines = [
-            "Hi! I'd like to check My Sunrise.",
-            `Trip: ${TRIPS[state.trip].message}`,
-            `Dates: ${datesText()}`,
-            `Group: ${groupText()}`,
-            `Pets: ${state.pets}`
+            "Hi! I'd like to request My Sunrise.",
+            `Name: ${cleanName()}`,
+            `Trip: ${trip.message}`,
+            `Dates: ${datesText()}`
         ];
+        if (secondText()) lines.push(`Second choice: ${secondText()}`);
+        lines.push(
+            `Group: ${groupText()}`,
+            `Pets: ${state.pets}`,
+            `Rental: ${trip.price}${people() > INCLUDED ? ', plus TTD 100 per extra person per day' : ''}`,
+            `Deposit once approved: ${trip.deposit}, non-refundable`
+        );
         const source = SOURCES[read('ms-from')];
         if (source) lines.push(`Found you on: ${source}`);
         return lines.join('\n');
@@ -118,10 +135,12 @@
     const tripInputs = [...document.querySelectorAll('input[name="trip"]')];
     const petInputs = [...document.querySelectorAll('input[name="pets"]')];
     const dateInput = $('start-date');
+    const secondInput = $('second-date');
+    const nameInput = $('guest-name');
 
     const setText = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
 
-    const setAttr = (name, value) => { if (dateInput.getAttribute(name) !== value) dateInput.setAttribute(name, value); };
+    const setAttr = (name, value) => [dateInput, secondInput].forEach((input) => { if (input.getAttribute(name) !== value) input.setAttribute(name, value); });
 
     function render() {
         const trip = TRIPS[state.trip];
@@ -133,7 +152,10 @@
         setAttr('min', trip ? firstDate(trip) : today());
         setAttr('max', lastDate());
         setAttr('step', trip && trip.days && trip.days.length === 1 ? '7' : '1');
-        if (dateInput.value !== state.date && document.activeElement !== dateInput) dateInput.value = state.date;
+        [[dateInput, 'date'], [secondInput, 'second']].forEach(([input, key]) => {
+            if (input.value !== state[key] && document.activeElement !== input) input.value = state[key];
+        });
+        if (nameInput.value !== state.name) nameInput.value = state.name;
         setText('start-label', state.trip === 'daypass' ? 'Day' : 'Arrival date');
 
         $('flexible').checked = state.flexible;
@@ -141,14 +163,17 @@
         $('month-row').hidden = !state.flexible;
         monthSelect.value = state.month;
 
-        let end = '';
-        if (!state.flexible && dateOk() && trip.nights) {
-            end = state.trip === 'night'
-                ? `Check-out: ${show(addDays(state.date, 1))}, 5:30 pm`
-                : `Until ${show(addDays(state.date, trip.nights))}`;
-        }
-        setText('date-end', end);
-        setText('date-hint', note || (trip ? trip.rule : ''));
+        const endText = (key) => {
+            if (!dateOk(key) || !trip.nights) return '';
+            return state.trip === 'night'
+                ? `Check-out: ${show(addDays(state[key], 1))}, 5:30 pm`
+                : `Until ${show(addDays(state[key], trip.nights))}`;
+        };
+        setText('date-end', endText('date'));
+        setText('second-end', endText('second'));
+        setText('date-hint', notes.date || (trip ? trip.rule : ''));
+        const same = state.second && state.second === state.date;
+        setText('second-hint', notes.second || (same ? 'That is the same as your first choice.' : ''));
 
         const total = people();
         const over = total > groupMax();
@@ -169,63 +194,75 @@
 
         setText('sum-trip', trip ? trip.name : 'Not chosen yet');
         setText('sum-dates', datesText() || 'Not chosen yet');
+        setText('sum-second', secondText());
+        $('sum-second-row').hidden = !secondText();
         setText('sum-group', groupText());
         setText('sum-pets', state.pets);
         setText('sum-rental', trip ? trip.price : '');
         $('sum-rental-row').hidden = !trip;
+        setText('sum-deposit', trip ? trip.deposit : '');
+        $('sum-deposit-row').hidden = !trip;
         $('sum-extra-row').hidden = !extra;
 
         if (trip) setText('trip-error', '');
         if (datesText()) setText('date-error', '');
+        if (cleanName()) setText('name-error', '');
+        nameInput.setAttribute('aria-invalid', String(Boolean($('name-error').textContent)));
         dateInput.setAttribute('aria-invalid', String(Boolean($('date-error').textContent)));
         monthSelect.setAttribute('aria-invalid', String(Boolean($('date-error').textContent)));
 
-        const ready = trip && datesText() && !over;
-        $('whatsapp-btn').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(ready ? message() : "Hi! I'd like to check My Sunrise.")}`;
+        const ready = trip && datesText() && !over && cleanName();
+        $('whatsapp-btn').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(ready ? message() : "Hi! I'd like to request My Sunrise.")}`;
         write(STORE, JSON.stringify(state));
     }
 
     // ---- Changes ----
     tripInputs.forEach((input) => input.addEventListener('change', () => {
         state.trip = input.value;
-        note = '';
-        const had = state.date;
+        const had = { ...state };
         dropBadDate();
-        if (had && !state.date) {
-            dateInput.value = '';
-            if (!state.flexible) note = `${TRIPS[state.trip].rule} Please choose your date again.`;
-        }
+        [[dateInput, 'date'], [secondInput, 'second']].forEach(([input, key]) => {
+            notes[key] = '';
+            if (!had[key] || state[key]) return;
+            input.value = '';
+            notes[key] = `${key === 'date' ? `${TRIPS[state.trip].rule} ` : ''}Please choose your ${key === 'date' ? '' : 'second '}date again.`;
+        });
         render();
     }));
 
     // Moving the date while someone is still typing it would fight them, so typed dates move on leaving the field.
-    let typing = false;
-    const takeDate = () => {
-        const picked = dateInput.value;
-        const trip = TRIPS[state.trip];
-        note = '';
-        state.date = '';
-        if (picked && picked >= '2000') { // while a year is being typed, browsers report years like 0002
-            if (picked < today()) note = 'That date has passed. Please choose a later one.';
-            else if (picked > lastDate()) note = 'Please choose a date within the next two years.';
-            else if (!trip || allowed(trip, picked)) state.date = picked;
-            else if (!typing) {
-                state.date = nearest(trip, picked);
-                dateInput.value = state.date;
-                note = `${trip.rule} We've set ${show(state.date)}.`;
+    const wireDate = (input, key) => {
+        let typing = false;
+        const takeDate = () => {
+            const picked = input.value;
+            const trip = TRIPS[state.trip];
+            notes[key] = '';
+            state[key] = '';
+            if (picked && picked >= '2000') { // while a year is being typed, browsers report years like 0002
+                if (picked < today()) notes[key] = 'That date has passed. Please choose a later one.';
+                else if (picked > lastDate()) notes[key] = 'Please choose a date within the next two years.';
+                else if (!trip || allowed(trip, picked)) state[key] = picked;
+                else if (!typing) {
+                    state[key] = nearest(trip, picked);
+                    input.value = state[key];
+                    notes[key] = `${trip.rule} We've set ${show(state[key])}.`;
+                }
             }
-        }
-        render();
+            render();
+        };
+        input.addEventListener('keydown', () => { typing = true; });
+        input.addEventListener('pointerdown', () => { typing = false; });
+        input.addEventListener('change', takeDate);
+        input.addEventListener('blur', () => {
+            if (typing) { typing = false; if (input.value !== state[key]) takeDate(); }
+        });
     };
-    dateInput.addEventListener('keydown', () => { typing = true; });
-    dateInput.addEventListener('pointerdown', () => { typing = false; });
-    dateInput.addEventListener('change', takeDate);
-    dateInput.addEventListener('blur', () => {
-        if (typing) { typing = false; if (dateInput.value !== state.date) takeDate(); }
-    });
+    wireDate(dateInput, 'date');
+    wireDate(secondInput, 'second');
 
-    $('flexible').addEventListener('change', (e) => { state.flexible = e.target.checked; note = ''; setText('date-error', ''); render(); });
+    $('flexible').addEventListener('change', (e) => { state.flexible = e.target.checked; notes.date = ''; notes.second = ''; setText('date-error', ''); render(); });
     monthSelect.addEventListener('change', () => { state.month = monthSelect.value; render(); });
+    nameInput.addEventListener('input', () => { state.name = nameInput.value; render(); });
     petInputs.forEach((input) => input.addEventListener('change', () => { state.pets = input.value; render(); }));
     document.querySelectorAll('[data-count]').forEach((button) => button.addEventListener('click', () => {
         if (button.getAttribute('aria-disabled') === 'true') return;
@@ -237,6 +274,7 @@
     $('whatsapp-btn').addEventListener('click', (e) => {
         dropBadDate(); // the page may have been open since yesterday
         let target = null;
+        if (!cleanName()) { setText('name-error', 'Add your name so we know who is asking.'); target = nameInput; }
         if (people() > groupMax()) target = document.querySelector('[data-count="adults"][data-by="-1"]');
         if (!datesText()) {
             setText('date-error', state.flexible ? 'Choose a month.' : 'Choose a date, or tick "I\'m flexible".');
@@ -247,7 +285,7 @@
         if (target) {
             e.preventDefault();
             target.focus({ preventScroll: true });
-            target.closest('fieldset').scrollIntoView({ block: 'start' });
+            target.closest('fieldset, #step-name').scrollIntoView({ block: 'start' });
         }
     });
 

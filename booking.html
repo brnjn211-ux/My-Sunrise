@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Check your dates | My Sunrise</title>
+    <title>Request your dates | My Sunrise</title>
     <meta name="description" content="Choose your trip, dates and group, then send them to My Sunrise on WhatsApp.">
     <link rel="canonical" href="https://mysunriseddi.com/booking">
     <meta name="theme-color" content="#0E2230">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Check your dates | My Sunrise">
+    <meta property="og:title" content="Request your dates | My Sunrise">
     <meta property="og:description" content="Choose your trip, dates and group, then send them to My Sunrise on WhatsApp.">
     <meta property="og:url" content="https://mysunriseddi.com/booking">
     <meta property="og:image" content="https://mysunriseddi.com/assets/web/share.jpg">
@@ -38,8 +38,8 @@
     <main id="main">
 <div class="wrap">
         <div class="intro">
-            <h1>Check your dates</h1>
-            <p>Three quick choices, then we'll answer on WhatsApp.</p>
+            <h1>Request your dates</h1>
+            <p>Tell us your trip. We'll check it and answer on WhatsApp.</p>
         </div>
 
         <form id="booking-form" class="layout" novalidate>
@@ -94,34 +94,40 @@
                         <div class="field">
                             <label for="start-date" id="start-label">Arrival date</label>
                             <input type="date" id="start-date" aria-describedby="date-hint date-error">
+                            <p class="date-end" id="date-end" aria-live="polite"></p>
+                            <p class="hint" id="date-hint" aria-live="polite"></p>
                         </div>
-                        <p class="date-end" id="date-end" aria-live="polite"></p>
+                        <div class="field">
+                            <label for="second-date">Second choice <span class="opt">(optional)</span></label>
+                            <input type="date" id="second-date" aria-describedby="second-hint">
+                            <p class="date-end" id="second-end" aria-live="polite"></p>
+                            <p class="hint" id="second-hint" aria-live="polite"></p>
+                        </div>
                     </div>
                     <label class="check"><input type="checkbox" id="flexible"> <span>I'm flexible</span></label>
                     <div class="field" id="month-row" hidden>
                         <label for="flex-month">Which month?</label>
                         <select id="flex-month" aria-describedby="date-error"></select>
                     </div>
-                    <p class="hint" id="date-hint" aria-live="polite"></p>
                     <p class="error" id="date-error" role="alert"></p>
                 </fieldset>
 
                 <fieldset id="step-group">
                     <legend>Group</legend>
                     <div class="count-row">
-                        <span id="adults-label">Adults</span>
+                        <span id="adults-label">Age 10 and up</span>
                         <div class="stepper" role="group" aria-labelledby="adults-label">
-                            <button type="button" data-count="adults" data-by="-1" aria-label="One adult fewer">&minus;</button>
+                            <button type="button" data-count="adults" data-by="-1" aria-label="One fewer, age 10 and up">&minus;</button>
                             <output id="adults" aria-live="polite">2</output>
-                            <button type="button" data-count="adults" data-by="1" aria-label="One adult more">+</button>
+                            <button type="button" data-count="adults" data-by="1" aria-label="One more, age 10 and up">+</button>
                         </div>
                     </div>
                     <div class="count-row">
-                        <span id="children-label">Children</span>
+                        <span id="children-label">Under 10 <small>Free on the boat</small></span>
                         <div class="stepper" role="group" aria-labelledby="children-label">
-                            <button type="button" data-count="children" data-by="-1" aria-label="One child fewer">&minus;</button>
+                            <button type="button" data-count="children" data-by="-1" aria-label="One fewer, under 10">&minus;</button>
                             <output id="children" aria-live="polite">0</output>
-                            <button type="button" data-count="children" data-by="1" aria-label="One child more">+</button>
+                            <button type="button" data-count="children" data-by="1" aria-label="One more, under 10">+</button>
                         </div>
                     </div>
                     <div class="count-row" role="radiogroup" aria-labelledby="pets-label">
@@ -134,6 +140,12 @@
                     <p class="hint" id="group-hint" aria-live="polite"></p>
                     <p class="error" id="group-error" role="alert"></p>
                 </fieldset>
+
+                <div class="field" id="step-name">
+                    <label for="guest-name" class="big">Your name</label>
+                    <input type="text" id="guest-name" autocomplete="name" maxlength="60" aria-describedby="name-error">
+                    <p class="error" id="name-error" role="alert"></p>
+                </div>
             </div>
 
             <section class="summary" aria-labelledby="summary-title">
@@ -141,27 +153,27 @@
                 <dl>
                     <div><dt>Trip</dt><dd id="sum-trip"></dd></div>
                     <div><dt>Dates</dt><dd id="sum-dates"></dd></div>
+                    <div id="sum-second-row" hidden><dt>Second choice</dt><dd id="sum-second"></dd></div>
                     <div><dt>Group</dt><dd id="sum-group"></dd></div>
                     <div><dt>Pets</dt><dd id="sum-pets"></dd></div>
                     <div id="sum-rental-row"><dt>Rental</dt><dd id="sum-rental"></dd></div>
                     <div id="sum-extra-row" hidden><dt>Extra guests</dt><dd>TTD 100 per person per day</dd></div>
+                    <div id="sum-deposit-row"><dt>Deposit once approved, non-refundable</dt><dd id="sum-deposit"></dd></div>
                 </dl>
                 <p class="separate"><strong>Paid separately:</strong> boat TTD 100 per person round trip, under 10s free; parking TTD 50 per vehicle with driver, TTD 30 per passenger.</p>
-                <a id="whatsapp-btn" class="button" href="https://wa.me/18682962467?text=Hi!%20I'd%20like%20to%20check%20My%20Sunrise.">Check these dates on WhatsApp</a>
-                <p class="after-button">No payment now. We'll confirm your dates first.</p>
+                <a id="whatsapp-btn" class="button" href="https://wa.me/18682962467?text=Hi!%20I'd%20like%20to%20request%20My%20Sunrise.">Request these dates</a>
+                <p class="after-button">Opens WhatsApp. Nothing to pay yet.</p>
+                <h3>What happens next</h3>
+                <ol>
+                    <li>You send the request.</li>
+                    <li>We check it and approve your dates.</li>
+                    <li>You send the deposit by bank transfer within 24 hours.</li>
+                    <li>You're booked. The balance is due before you arrive.</li>
+                </ol>
+                <p class="fine"><strong>You're not booked until we approve and your deposit arrives.</strong> The deposit is non-refundable. <a href="terms">Booking terms</a></p>
                 <p class="call">No WhatsApp? Call Brandon on <a href="tel:+18682962467">(868)&nbsp;296-2467</a> or Allison on <a href="tel:+18683623175">(868)&nbsp;362-3175</a>.</p>
             </section>
         </form>
-
-        <section class="how" aria-labelledby="how-title">
-            <h2 id="how-title">How booking works</h2>
-            <ol>
-                <li>We confirm your dates.</li>
-                <li>We hold them for up to 24 hours while you send the deposit by bank transfer.</li>
-                <li>Once it arrives you're booked, and you pay the balance before arrival.</li>
-            </ol>
-            <p><strong>The deposit is non-refundable.</strong> It is 50% of the rental for multi-day stays, or TTD 1,000 for a single day. <a href="terms">Read the booking terms</a>.</p>
-        </section>
 </div>
     </main>
     <footer class="foot">
