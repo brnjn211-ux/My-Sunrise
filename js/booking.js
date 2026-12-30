@@ -43,7 +43,7 @@
         return d;
     };
 
-    // adults = age 10 and up, children = under 10 (free on the boat). second = optional second-choice date.
+    // adults = age 11 and up, children = 10 and under (free on the boat). second = optional second-choice date.
     const state = { trip: '', date: '', second: '', flexible: false, month: '', adults: 2, children: 0, pets: 'No', name: '' };
     const notes = { date: '', second: '' };
 
@@ -92,7 +92,7 @@
     const groupMax = () => (state.trip && !isOvernight() ? DAY_MAX : OVERNIGHT_MAX);
     const groupText = () => {
         const all = `${people()} ${people() === 1 ? 'person' : 'people'}`;
-        return state.children ? `${all} (${state.children} under 10)` : all;
+        return state.children ? `${all} (${state.children} aged 10 and under)` : all;
     };
     const stayText = (key) => {
         if (!dateOk(key)) return '';
